@@ -129,8 +129,8 @@ func RunHeadless(logPrefix string, onConsoleLog func(s string), requiresPersiste
 			chromedp.UserDataDir(userDir),
 		)
 	}
-	// increase the WS timeout from 20s (default) to 30s as we see timeouts with 20s in CI
-	opts = append(opts, chromedp.WSURLReadTimeout(30*time.Second))
+	// increase the WS timeout from 20s (default) to 60s as we see timeouts with 20s in CI
+	opts = append(opts, chromedp.WSURLReadTimeout(60*time.Second))
 
 	// Capture stdout/stderr from Chrome, and log it.
 	opts = append(opts, chromedp.CombinedOutput(coloredLogWriter{colour: ansiBlueForeground, logPrefix: logPrefix + " chrome:", output: os.Stdout}))
